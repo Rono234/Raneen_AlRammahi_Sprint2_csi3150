@@ -37,6 +37,8 @@ function App() {
       <p>Selected Courses: {selectedCourses.length}</p>
 
       <CourseList courses={COURSES} onAddCourse={handleAddCourse} />
+      
+      <hr />
       {/* TICKET 2: Render your ScheduleSummary component below this line */}
       <ScheduleSummary
         selectedCourses={selectedCourses}
