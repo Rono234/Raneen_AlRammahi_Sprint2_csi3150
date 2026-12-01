@@ -6,13 +6,15 @@
  *   - courses: the array of course objects to display
  *   - onAddCourse: the function to run when a user clicks the "Add" button
  */
+
+// TICKER 1: edits made -> added key={course.code}
 function CourseList({ courses, onAddCourse }) {
   return (
     <section>
       <h2>Available OU CSE Courses</h2>
       <ul>
         {courses.map((course) => (
-          <li>
+          <li key={course.code}> 
             <span>
               <strong>{course.code}</strong> — {course.title} ({course.credits}{" "}
               cr)

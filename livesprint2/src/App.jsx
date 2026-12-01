@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { COURSES } from "./courses";
 import CourseList from "./CourseList";
+import ScheduleSummary from "./ScheduleSummary";
 
 function App() {
   const [selectedCourses, setSelectedCourses] = useState([]);
@@ -18,8 +19,16 @@ function App() {
     const alreadyAdded = selectedCourses.some((item) => item.id === course.id);
     if (alreadyAdded) return;
 
-    selectedCourses.push(course);
-    setSelectedCourses(selectedCourses);
+    setSelectedCourses([...selectedCourses, course]);
+    //  TICKET 1: ^^ edits made to fix problem 
+  }
+
+  function handleRemoveCourse(course_Id) {
+    const courseId =
+      typeof course_Id === "object" ? course_Id.id : course_Id;
+    setSelectedCourses((courses) =>
+      courses.filter((course) => course.id !== courseId),
+    );
   }
 
   return (
@@ -28,9 +37,12 @@ function App() {
       <p>Selected Courses: {selectedCourses.length}</p>
 
       <CourseList courses={COURSES} onAddCourse={handleAddCourse} />
-
-      <hr />
       {/* TICKET 2: Render your ScheduleSummary component below this line */}
+      <ScheduleSummary
+        selectedCourses={selectedCourses}
+        onRemoveCourse={handleRemoveCourse}
+        
+      />
     </main>
   );
 }
